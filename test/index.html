@@ -1,77 +1,139 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Huzurgah Test</title>
-<meta name="description" content="Huzurgah'ı Google Play'de ilk deneyenlerden olun: namaz vakitleri, kıble pusulası, zikirmatik ve bilgi yarışması.">
-<meta property="og:title" content="Huzurgah'ı ilk deneyenlerden olun">
-<meta property="og:description" content="Namaz vakitleri, kıble pusulası, zikirmatik ve bilgi yarışması. Ücretsiz, reklamsız.">
+<title>Huzurgah · Beta</title>
+<meta name="description" content="Be among the first to try Huzurgah: prayer times, Qibla compass, dhikr counter and Islamic quiz.">
+<meta property="og:title" content="Huzurgah · Early access">
+<meta property="og:description" content="Prayer times, Qibla compass, dhikr counter and Islamic quiz. Free, no ads.">
 <meta property="og:image" content="https://kelecik.github.io/huzurgah-privacy/test/shot-1.jpg">
+<meta name="theme-color" content="#0B1626">
 <link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --bg: #EFE4D3; --card: #F8F1E6; --text: #2A1F16; --muted: #5C4634; --accent: #E2622B; --line: #E0D2BE; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #1E1712; --card: #2A211A; --text: #F3EADC; --muted: #CDBBA6; --line: #3A2E24; } }
-  :root[data-theme="dark"] { --bg: #1E1712; --card: #2A211A; --text: #F3EADC; --muted: #CDBBA6; --line: #3A2E24; }
+  :root {
+    --night: #0B1626; --night-2: #12233A; --line: rgba(217, 179, 108, .22);
+    --gold: #D9B36C; --gold-2: #F0D9A4; --ivory: #F5EEE2; --mist: #A9B7C8;
+    --display: "Cormorant Garamond", Georgia, serif; --body: "Outfit", system-ui, sans-serif;
+  }
+  [dir="rtl"] { --display: "Noto Naskh Arabic", serif; --body: "Noto Naskh Arabic", system-ui, sans-serif; }
   * { box-sizing: border-box; }
-  body { background: var(--bg); color: var(--text); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; padding: 32px 16px 48px; }
-  main { max-width: 560px; margin: 0 auto; }
-  header { text-align: center; }
-  header img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 6px 20px rgba(42,31,22,.18); }
-  h1 { font-size: 30px; line-height: 1.15; margin: 16px 0 8px; }
-  .lead { color: var(--muted); margin: 0 0 24px; }
-  .shots { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 0 12px; margin: 0 -16px; padding-left: 16px; padding-right: 16px; }
-  .shots img { width: 46%; min-width: 160px; border-radius: 14px; scroll-snap-align: start; box-shadow: 0 4px 14px rgba(42,31,22,.15); }
-  ol { list-style: none; padding: 0; margin: 24px 0; counter-reset: step; }
-  li { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 12px; counter-increment: step; }
-  li h2 { font-size: 18px; margin: 0 0 4px; display: flex; align-items: center; gap: 10px; }
-  li h2::before { content: counter(step); flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 15px; display: grid; place-items: center; }
-  li p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
-  .btn { display: block; text-align: center; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; padding: 13px 16px; border-radius: 12px; }
-  .btn:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
-  .note { background: var(--card); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 14px; font-size: 15px; }
-  footer { text-align: center; margin-top: 32px; font-size: 14px; color: var(--muted); }
+  html { background: var(--night); }
+  body {
+    margin: 0; color: var(--ivory); font: 400 17px/1.6 var(--body);
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(217,179,108,.18), transparent 70%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23D9B36C' stroke-opacity='.09' stroke-width='1'%3E%3Crect x='28' y='28' width='40' height='40'/%3E%3Crect x='28' y='28' width='40' height='40' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='9'/%3E%3Cpath d='M0 0L20 20M96 0L76 20M0 96L20 76M96 96L76 76'/%3E%3C/g%3E%3C/svg%3E"),
+      var(--night);
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font: 700 22px var(--display); letter-spacing: .02em; }
+  .brand img { width: 36px; height: 36px; border-radius: 10px; }
+  select {
+    background: var(--night-2); color: var(--ivory); border: 1px solid var(--line); border-radius: 999px;
+    padding: 8px 14px; font: 500 14px var(--body); cursor: pointer;
+  }
+  .hero { display: grid; gap: 40px; align-items: center; padding: 32px 0 56px; }
+  @media (min-width: 860px) { .hero { grid-template-columns: 1.1fr 1fr; padding-top: 56px; } }
+  .badge { display: inline-block; color: var(--gold); border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  [dir="rtl"] .badge { letter-spacing: 0; }
+  h1 { font: 700 clamp(40px, 7vw, 64px)/1.05 var(--display); margin: 18px 0 16px; color: var(--gold-2); }
+  [dir="rtl"] h1 { line-height: 1.4; font-size: clamp(32px, 6vw, 50px); }
+  .lead { color: var(--mist); font-size: 18px; margin: 0 0 22px; max-width: 34em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0 0 28px; list-style: none; }
+  .chips li { background: rgba(217,179,108,.08); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font-size: 14px; }
+  .cta { display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: var(--night); font-weight: 600; text-decoration: none; padding: 14px 26px; border-radius: 999px; box-shadow: 0 10px 30px rgba(217,179,108,.25); }
+  .cta:focus-visible, .step a:focus-visible, select:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 3px; }
+  .phones { position: relative; height: 520px; }
+  .phones img { position: absolute; width: 240px; border-radius: 30px; border: 6px solid #1A2C44; box-shadow: 0 30px 60px rgba(0,0,0,.5); }
+  .phones img:first-child { left: 50%; top: 0; transform: translateX(-85%) rotate(-6deg); z-index: 2; }
+  .phones img:last-child { left: 50%; top: 50px; transform: translateX(-5%) rotate(5deg); opacity: .9; }
+  @media (max-width: 480px) { .phones { height: 400px; } .phones img { width: 180px; } }
+  h2 { font: 700 clamp(30px, 5vw, 40px)/1.2 var(--display); color: var(--gold-2); text-align: center; margin: 0 0 32px; }
+  .steps { display: grid; gap: 20px; padding: 0; margin: 0; list-style: none; counter-reset: s; }
+  @media (min-width: 860px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+  .step { counter-increment: s; background: linear-gradient(180deg, var(--night-2), rgba(18,35,58,.6)); border: 1px solid var(--line); border-radius: 120px 120px 18px 18px; padding: 34px 24px 24px; text-align: center; display: flex; flex-direction: column; }
+  .step::before { content: counter(s); display: grid; place-items: center; width: 56px; height: 64px; margin: 0 auto 14px; border-radius: 28px 28px 6px 6px; border: 1px solid var(--gold); color: var(--gold); font: 700 30px var(--display); }
+  .step h3 { margin: 0 0 6px; font-size: 20px; font-weight: 600; }
+  .step p { margin: 0 0 20px; color: var(--mist); font-size: 15px; flex: 1; }
+  .step a { display: block; border: 1px solid var(--gold); color: var(--gold-2); text-decoration: none; font-weight: 600; padding: 12px; border-radius: 999px; transition: background .2s, color .2s; }
+  .step a:hover { background: var(--gold); color: var(--night); }
+  .note { max-width: 640px; margin: 36px auto 0; text-align: center; color: var(--mist); }
+  .note strong { color: var(--gold-2); }
+  .app-lang { display: block; margin-top: 8px; font-size: 14px; opacity: .85; }
+  footer { text-align: center; padding: 56px 0 32px; font-size: 14px; color: var(--mist); }
   footer a { color: inherit; }
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <img src="icon.png" alt="Huzurgah simgesi">
-    <h1>Huzurgah'ı ilk deneyenlerden olun</h1>
-    <p class="lead">Namaz vakitleri, ezan bildirimi, kıble pusulası, zikirmatik ve bilgi yarışması. Ücretsiz, reklamsız, hesap gerektirmez.</p>
-  </header>
+<div class="wrap">
+  <nav>
+    <div class="brand"><img src="icon.png" alt="">Huzurgah</div>
+    <select id="lang" aria-label="Language"></select>
+  </nav>
 
-  <div class="shots" aria-label="Uygulama ekran görüntüleri">
-    <img src="shot-1.jpg" alt="Namaz vakitleri ekranı" loading="lazy">
-    <img src="shot-2.jpg" alt="Kıble pusulası ekranı" loading="lazy">
-    <img src="shot-3.jpg" alt="Zikirmatik ekranı" loading="lazy">
-    <img src="shot-4.jpg" alt="Bilgi yarışması ekranı" loading="lazy">
-  </div>
+  <section class="hero">
+    <div>
+      <span class="badge" data-i18n="badge"></span>
+      <h1 data-i18n="title"></h1>
+      <p class="lead" data-i18n="lead"></p>
+      <ul class="chips" id="chips"></ul>
+      <a class="cta" href="#steps" data-i18n="steps"></a>
+    </div>
+    <div class="phones" aria-hidden="true">
+      <img src="shot-1.jpg" alt="">
+      <img src="shot-3.jpg" alt="">
+    </div>
+  </section>
 
-  <ol>
-    <li>
-      <h2>Test grubuna katılın</h2>
-      <p>Google Play'de kullandığınız Google hesabıyla açılan sayfada "Gruba katıl" düğmesine basın.</p>
-      <a class="btn" href="https://groups.google.com/g/huzurgah-test" target="_blank" rel="noopener">Gruba katıl</a>
-    </li>
-    <li>
-      <h2>Test kullanıcısı olun</h2>
-      <p>Açılan sayfada "Test kullanıcısı ol" düğmesine basın.</p>
-      <a class="btn" href="https://play.google.com/apps/testing/com.huzurgah.app" target="_blank" rel="noopener">Test kullanıcısı ol</a>
-    </li>
-    <li>
-      <h2>Uygulamayı indirin</h2>
-      <p>Google Play'den Huzurgah'ı yükleyin.</p>
-      <a class="btn" href="https://play.google.com/store/apps/details?id=com.huzurgah.app" target="_blank" rel="noopener">Google Play'de aç</a>
-    </li>
-  </ol>
+  <section id="steps">
+    <h2 data-i18n="steps"></h2>
+    <ol class="steps">
+      <li class="step"><h3 data-i18n="s1t"></h3><p data-i18n="s1p"></p><a data-href="https://groups.google.com/g/huzurgah-test" target="_blank" rel="noopener" data-i18n="s1b"></a></li>
+      <li class="step"><h3 data-i18n="s2t"></h3><p data-i18n="s2p"></p><a data-href="https://play.google.com/apps/testing/com.huzurgah.app" target="_blank" rel="noopener" data-i18n="s2b"></a></li>
+      <li class="step"><h3 data-i18n="s3t"></h3><p data-i18n="s3p"></p><a data-href="https://play.google.com/store/apps/details?id=com.huzurgah.app" target="_blank" rel="noopener" data-i18n="s3b"></a></li>
+    </ol>
+    <p class="note"><span data-i18n="note"></span><span class="app-lang" data-i18n="appLang"></span></p>
+  </section>
 
-  <p class="note">Uygulamanın herkese açılabilmesi için <strong>14 gün</strong> boyunca silmeden telefonunuzda tutmanız yeterli. Görüşlerinizi Play Store'daki "Geri bildirim gönder" bölümünden iletebilirsiniz.</p>
+  <footer><a href="../" data-i18n="privacy"></a> · <a href="mailto:support@kelecik.com">support@kelecik.com</a></footer>
+</div>
 
-  <footer>
-    <a href="../">Gizlilik politikası</a> · <a href="mailto:support@kelecik.com">support@kelecik.com</a>
-  </footer>
-</main>
+<script src="i18n.js"></script>
+<script>
+  const RTL = ["ar", "ur"];
+  const select = document.getElementById("lang");
+  Object.entries(I18N).forEach(([code, t]) => select.add(new Option(t.name, code)));
+
+  function pickLang() {
+    const fromUrl = new URLSearchParams(location.search).get("lang");
+    const wanted = [fromUrl, ...(navigator.languages || [navigator.language])].filter(Boolean);
+    return wanted.map((l) => l.slice(0, 2).toLowerCase()).find((l) => I18N[l]) || "en";
+  }
+
+  function apply(code) {
+    const t = I18N[code];
+    document.documentElement.lang = code;
+    document.documentElement.dir = RTL.includes(code) ? "rtl" : "ltr";
+    document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t[el.dataset.i18n]; });
+    document.querySelectorAll("[data-href]").forEach((a) => {
+      const url = new URL(a.dataset.href);
+      url.searchParams.set("hl", code);
+      a.href = url;
+    });
+    document.getElementById("chips").replaceChildren(...t.chips.map((c) => Object.assign(document.createElement("li"), { textContent: c })));
+    select.value = code;
+  }
+
+  select.addEventListener("change", () => {
+    apply(select.value);
+    history.replaceState(null, "", "?lang=" + select.value);
+  });
+  apply(pickLang());
+</script>
 </body>
 </html>
